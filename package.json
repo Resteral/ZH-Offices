@@ -1,0 +1,16 @@
+{
+  "name": "discord-queue-bot",
+  "version": "1.0.0",
+  "description": "Discord 8mans matchmaking & queue bot with ELO tracking and captain drafting.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node verify_elo.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "discord.js": "^14.15.3",
+    "dotenv": "^16.4.5"
+  }
+}
