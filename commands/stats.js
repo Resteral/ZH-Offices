@@ -87,7 +87,12 @@ export async function comparePlayers(message, args) {
 
 export async function getTeammates(message, args, isBest = true) {
   try {
-    const player = await resolvePlayer(message, args);
+    const cleanArgs = [...args];
+    if (cleanArgs[0] && (cleanArgs[0].toLowerCase() === 'teammates' || cleanArgs[0].toLowerCase() === 'teammate')) {
+      cleanArgs.shift();
+    }
+
+    const player = await resolvePlayer(message, cleanArgs);
     if (!player) {
       return message.reply('❌ Player not found in database.');
     }
@@ -114,9 +119,14 @@ export async function getLowestEloLeaderboard(message) {
 
 export async function getPeakEloLeaderboard(message, args) {
   try {
+    const cleanArgs = [...args];
+    if (cleanArgs[0] && cleanArgs[0].toLowerCase() === 'elo') {
+      cleanArgs.shift();
+    }
+
     // If a user was specified, show peak ELO for that user
-    if (args.length > 0) {
-      const player = await resolvePlayer(message, args);
+    if (cleanArgs.length > 0) {
+      const player = await resolvePlayer(message, cleanArgs);
       if (!player) {
         return message.reply('❌ Player not found in database.');
       }
